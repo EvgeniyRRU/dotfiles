@@ -15,7 +15,7 @@ map('n', 'n<C-f>', ':NvimTreeFindFile<CR>', { silent = true })
 map('n', 'n<C-n>', ':NvimTreeOpen<CR>', { silent = true })
 map('n', 'n<C-t>', ':NvimTreeToggle<CR>', { silent = true })
 
-map('n', '<Leader>P', ':FormatWrite<CR>')
+map('n', '<Leader>P', require("conform").format)
 
 map('n', 'zR', require('ufo').openAllFolds)
 map('n', 'zM', require('ufo').closeAllFolds)
@@ -31,16 +31,16 @@ map("n", "<Leader>xn", ":call setreg('+', expand('%:t'))<CR>", opts)
 -- open tmux pane with path of current file:
 map("n", "<leader>tm", ":let $VIM_DIR=expand('%:p:h')<CR>:silent !tmux split-window -hc $VIM_DIR<CR>", nosilent)
 
-map('n', '<leader>S', '<cmd>lua require("spectre").toggle()<CR>', {
-    desc = "Toggle Spectre"
+map('n', '<leader>S', '<cmd>lua require("grug-far").toggle_instance({ instanceName = "far", staticTitle = "Find and Replace" })<CR>', {
+    desc = "Toggle GrugFar"
 })
-map('n', '<leader>sw', '<cmd>lua require("spectre").open_visual({select_word=true})<CR>', {
+map('n', '<leader>sw', '<cmd>lua require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } })<CR>', {
     desc = "Search current word"
 })
-map('v', '<leader>sw', '<esc><cmd>lua require("spectre").open_visual()<CR>', {
+map('v', '<leader>sw', ':<C-u>lua require("grug-far").with_visual_selection()<CR>', {
     desc = "Search current word"
 })
-map('n', '<leader>sp', '<cmd>lua require("spectre").open_file_search({select_word=true})<CR>', {
+map('n', '<leader>sp', '<cmd>lua require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>"), paths = vim.fn.expand("%") } })<CR>', {
     desc = "Search on current file"
 })
 

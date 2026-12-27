@@ -147,11 +147,9 @@ return {
 
   -- find and replace stuff
   {
-    "nvim-pack/nvim-spectre",
+    "MagicDuck/grug-far.nvim",
     config = function()
-      require("spectre").setup({
-        use_trouble_qf = true
-      })
+      require("grug-far").setup(require("plugins.grug-far")["setup"])
     end,
     event = "VeryLazy"
   },
@@ -296,7 +294,7 @@ return {
     end,
   },
   {
-    "bahaaza/mcphub.nvim",
+    "ravitemer/mcphub.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
     },
