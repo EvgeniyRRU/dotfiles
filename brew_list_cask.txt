@@ -1,7 +1,5 @@
 chromedriver
-font-fira-code
+claude-code
 keepassxc
-kitty
-openvpn-connect
 responsively
 wezterm
